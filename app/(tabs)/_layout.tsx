@@ -1,19 +1,16 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons, MaterialIcons, Feather } from '@expo/vector-icons';
-// ViewStyle tipini ve Platform'u import ediyoruz
 import { View, Text, Platform, ViewStyle } from 'react-native';
 import { styled } from 'nativewind';
 
 const StyledView = styled(View);
 
-// Prop tiplerini tanımlıyoruz
 interface CustomTabBarButtonProps {
   children: React.ReactNode;
   onPress?: (e?: any) => void;
 }
 
-// Görseldeki gibi özel bir orta (action) buton oluşturuyoruz.
 const CustomTabBarButton: React.FC<CustomTabBarButtonProps> = ({ children, onPress }) => (
   <StyledView
     className="top-[-20px] items-center justify-center"
@@ -33,7 +30,6 @@ const CustomTabBarButton: React.FC<CustomTabBarButtonProps> = ({ children, onPre
 );
 
 export default function TabsLayout() {
-  // tabBarStyle için tipi ve stili ayrı bir değişkende tanımlayalım
   const tabBarStyle: ViewStyle = {
     position: 'absolute',
     bottom: Platform.OS === 'ios' ? 30 : 20,
@@ -42,12 +38,8 @@ export default function TabsLayout() {
     backgroundColor: '#ffffff',
     borderRadius: 15,
     height: 70,
-    // --- DÜZELTME BURADA ---
-    // Çakışmayı çözmek için platforma özel stilleri ayırıyoruz
-    // Artık 'elevation: 0' yok ve 'styles.shadow' kullanılmıyor.
     ...Platform.select({
       ios: {
-        // iOS için gölge stilleri
         shadowColor: '#000',
         shadowOffset: {
           width: 0,
@@ -57,7 +49,6 @@ export default function TabsLayout() {
         shadowRadius: 3.5,
       },
       android: {
-        // Android için (tasarımdaki gibi) gölge
         elevation: 5,
       },
     }),
@@ -68,7 +59,6 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
-        // Düzeltilmiş ve type-safe stil objesini atıyoruz
         tabBarStyle: tabBarStyle,
       }}>
       <Tabs.Screen
